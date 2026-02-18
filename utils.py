@@ -45,7 +45,8 @@ def load_data():
         return df
     except Exception as e:
         print(f"Error loading data: {e}")
-        return pd.DataFrame()
+        # Return an empty DataFrame with the required columns so callers don't fail
+        return pd.DataFrame(columns=["Id", "Activity", "Start", "End", "Notes", "Course", "Institute", "Objective"]) 
 
 def save_data(df):
     """Saves the updated dataframe back to the Excel file."""
